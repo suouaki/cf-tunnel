@@ -30,6 +30,18 @@
 目录布局、`profile.conf`/`services.conf`/`token.env`/`config.yml`/`run/tunnel.{pid,meta}`/日志格式、`cf-tunnel-<名>.service` 与 `com.user.cf-tunnel.<名>` 命名、`_run <名>` 入口、既有子命令与参数签名均保持不变；`profile.conf` 仅新增可选键 `NOTE_HOSTNAME`（旧版脚本读取无影响）。v1.2 已运行/已自启的隧道无需重装；指纹算法对旧数据保持一致，不会误报“待重启”。回归测试覆盖旧布局只读命令不改动任何文件。
 
 ## 快速开始
+ 1. 下载到当前目录开始
+```bash
+curl -fsSL https://raw.githubusercontent.com/suouaki/cf-tunnel/refs/heads/main/cf-tunnel.sh -o cf-tunnel.sh && chmod +x cf-tunnel.sh && ./cf-tunnel.sh
+```
+ 2. 安装到用户目录 ~/.local/bin/cf-tunnel，后续可在任意目录直接输入 cf-tunnel 使用
+```bash
+mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/suouaki/cf-tunnel/refs/heads/main/cf-tunnel.sh -o ~/.local/bin/cf-tunnel && chmod +x ~/.local/bin/cf-tunnel && cf-tunnel
+```
+3. 一键启动临时隧道(设置端口快速开始)
+```bash
+curl -fsSL https://raw.githubusercontent.com/suouaki/cf-tunnel/refs/heads/main/cf-tunnel.sh | bash -s -- quick -p 3000 -d -y
+```
 
 ```bash
 chmod +x cf-tunnel.sh
